@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoTracker Lite</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Chart.js for data visualization -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <h1>EcoTracker Lite</h1>
+            <p>Track your carbon footprint – right in your browser</p>
+        </header>
+
+        <!-- Habit Log Form -->
+        <section class="log-section">
+            <h2>Log Your Activity</h2>
+            <div class="log-form">
+                <select id="activityType">
+                    <option value="">Select an activity...</option>
+                    <option value="vegan-meal">Vegan Meal</option>
+                    <option value="meat-meal">Meal with Meat</option>
+                    <option value="drive-short">Drive (Short: ~5 miles)</option>
+                    <option value="drive-long">Drive (Long: ~20 miles)</option>
+                    <option value="walk-bike">Walk/Bike</option>
+                    <option value="public-transit">Public Transit</option>
+                    <option value="electricity-4h">Electricity (4 hours)</option>
+                </select>
+                <button id="logBtn">Log Activity</button>
+            </div>
+        </section>
+
+        <!-- Visualization Section -->
+        <section class="visualization-section">
+            <h2>Your Weekly Footprint</h2>
+            <div class="chart-container">
+                <canvas id="footprintChart"></canvas>
+            </div>
+            <p class="total-co2">Total this week: <span id="totalCo2">0</span> kg CO₂</p>
+        </section>
+
+        <!-- Recent Activities -->
+        <section class="recent-activities">
+            <h2>Recent Activities</h2>
+            <div id="activitiesList" class="activities-list">
+                <!-- Activities will be added here dynamically -->
+                <p class="empty-state">No activities yet. Log your first one!</p>
+            </div>
+        </section>
+
+        <!-- Personalized Tips -->
+        <section class="tips-section">
+            <h2>Your Sustainability Tip</h2>
+            <div id="tipCard" class="tip-card">
+                <!-- Tip will be added here dynamically -->
+            </div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
